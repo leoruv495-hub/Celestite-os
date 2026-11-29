@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Celestite OS
+Description=Celestite OS startup animation (Nebula 1)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/celestite
+ScriptFile=/usr/share/plymouth/themes/celestite/celestite.script

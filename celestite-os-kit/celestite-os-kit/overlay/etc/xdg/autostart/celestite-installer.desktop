@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Celestite OS Installer
+Exec=/usr/local/bin/celestite-installer
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,42 @@
+# Celestite OS GRUB theme (Nebula 1)
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#000000"
+terminal-font: "Unifont Regular 16"
+
++ boot_menu {
+    left = 25%
+    top = 38%
+    width = 50%
+    height = 38%
+    item_font = "Unifont Regular 16"
+    selected_item_font = "Unifont Regular 16"
+    item_color = "#b9cdeb"
+    selected_item_color = "#ffffff"
+    item_height = 40
+    item_padding = 12
+    item_spacing = 8
+    selected_item_pixmap_style = "select_*"
+    scrollbar = false
+}
+
++ label {
+    left = 0
+    top = 90%
+    width = 100%
+    align = "center"
+    id = "__timeout__"
+    text = "Avvio automatico tra %d secondi"
+    color = "#3cc8ff"
+    font = "Unifont Regular 16"
+}
+
++ label {
+    left = 0
+    top = 94%
+    width = 100%
+    align = "center"
+    text = "↑ ↓ per selezionare  ·  INVIO per avviare  ·  e per modificare"
+    color = "#8ca5cd"
+    font = "Unifont Regular 16"
+}

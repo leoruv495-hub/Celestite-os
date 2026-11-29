@@ -1,0 +1,29 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+frames = 48;
+for (i = 0; i < frames; i++)
+    frame[i] = Image("f" + i + ".png");
+
+sprite = Sprite();
+counter = 0;
+
+fun refresh_callback ()
+{
+    idx = Math.Int(counter / 2);          # ~25 fps se il refresh è 50 Hz
+    if (idx >= frames) idx = frames - 1;  # resta sull'ultimo frame
+    img = frame[idx];
+
+    # scala il frame alla larghezza dello schermo mantenendo le proporzioni
+    sc = Window.GetWidth() / img.GetWidth();
+    if (Window.GetHeight() / img.GetHeight() < sc)
+        sc = Window.GetHeight() / img.GetHeight();
+    scaled = img.Scale(img.GetWidth() * sc, img.GetHeight() * sc);
+
+    sprite.SetImage(scaled);
+    sprite.SetX(Window.GetWidth()  / 2 - scaled.GetWidth()  / 2);
+    sprite.SetY(Window.GetHeight() / 2 - scaled.GetHeight() / 2);
+    counter++;
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);

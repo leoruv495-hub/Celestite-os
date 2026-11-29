@@ -1,0 +1,4 @@
+#!/bin/sh
+# Avvia l'installer su disco solo se il menu GRUB "Install to HDD" ha passato celestite.install=1
+grep -q 'celestite.install=1' /proc/cmdline || exit 0
+exec pkexec calamares

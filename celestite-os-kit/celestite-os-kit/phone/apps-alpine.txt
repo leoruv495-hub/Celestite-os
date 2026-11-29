@@ -1,0 +1,19 @@
+# App telefono aggiuntive (nomi Alpine/postmarketOS). Phosh include già le base.
+# Se pmbootstrap segnala un pacchetto inesistente, cancella quella riga.
+firefox
+calls
+chatty
+megapixels
+gnome-contacts
+gnome-calendar
+gnome-clocks
+gnome-calculator
+gnome-maps
+gnome-weather
+gnome-text-editor
+evince
+geary
+flatpak
+gnome-software
+fprintd
+iio-sensor-proxy

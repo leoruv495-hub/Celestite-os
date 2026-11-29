@@ -1,0 +1,50 @@
+# App "da telefono" condivise da PC e Raspberry Pi (nomi Debian).
+# Se la build segnala un pacchetto inesistente, cancella quella riga.
+
+# Rete, Wi-Fi, Bluetooth, modem (chiamate/SMS/dati se l'hardware ha un modem)
+network-manager
+network-manager-gnome
+modemmanager
+mobile-broadband-provider-info
+bluez
+blueman
+wpasupplicant
+
+# Contatti, calendario, posta, note
+gnome-contacts
+gnome-calendar
+geary
+gnome-text-editor
+
+# Fotocamera, foto, video, musica
+cheese
+eog
+vlc
+rhythmbox
+
+# Mappe, meteo, GPS, sensori, impronta digitale
+gnome-maps
+gnome-weather
+geoclue-2.0
+iio-sensor-proxy
+fprintd
+libpam-fprintd
+
+# Utilità
+gnome-calculator
+gnome-clocks
+gnome-disk-utility
+evince
+libreoffice-writer
+libreoffice-calc
+gvfs-backends
+onboard
+
+# Store di app e NFC
+gnome-software
+gnome-software-plugin-flatpak
+flatpak
+neard
+
+# Stampa
+cups
