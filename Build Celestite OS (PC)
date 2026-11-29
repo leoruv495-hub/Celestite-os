@@ -1,0 +1,36 @@
+name: Build Celestite OS (PC)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, i386]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Libera spazio sul runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+          df -h /
+
+      - name: Build ISO
+        run: |
+          chmod +x build-pc.sh overlay/usr/local/bin/celestite-installer
+          sudo ARCH=${{ matrix.arch }} ./build-pc.sh
+
+      - name: Pubblica ISO e IMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: celestite-os-pc-${{ matrix.arch }}
+          path: |
+            celestite-os-pc-${{ matrix.arch }}.iso
+            celestite-os-pc-${{ matrix.arch }}.img
+          retention-days: 14
