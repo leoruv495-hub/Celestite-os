@@ -13,11 +13,15 @@ jobs:
       fail-fast: false
       matrix:
         arch: [amd64, i386]
-    defaults:
-      run:
-        working-directory: celestite-os-kit
     steps:
       - uses: actions/checkout@v4
+
+      - name: Trova la cartella del kit
+        id: kit
+        run: |
+          F="$(find . -name build-pc.sh -not -path './.git/*' | head -n1)"
+          echo "Trovato: $F"
+          echo "dir=$(dirname "$F")" >> "$GITHUB_OUTPUT"
 
       - name: Libera spazio sul runner
         run: |
@@ -25,6 +29,7 @@ jobs:
           df -h /
 
       - name: Build ISO
+        working-directory: ${{ steps.kit.outputs.dir }}
         run: |
           chmod +x build-pc.sh overlay/usr/local/bin/celestite-installer
           sudo ARCH=${{ matrix.arch }} ./build-pc.sh
@@ -34,6 +39,6 @@ jobs:
         with:
           name: celestite-os-pc-${{ matrix.arch }}
           path: |
-            celestite-os-kit/celestite-os-pc-${{ matrix.arch }}.iso
-            celestite-os-kit/celestite-os-pc-${{ matrix.arch }}.img
+            ${{ steps.kit.outputs.dir }}/celestite-os-pc-${{ matrix.arch }}.iso
+            ${{ steps.kit.outputs.dir }}/celestite-os-pc-${{ matrix.arch }}.img
           retention-days: 14
