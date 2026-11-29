@@ -9,11 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    container:
+      image: debian:bookworm
+      options: --privileged
+    env:
+      DEBIAN_FRONTEND: noninteractive
     strategy:
       fail-fast: false
       matrix:
         arch: [amd64, i386]
     steps:
+      - name: Strumenti di base
+        run: |
+          apt-get update
+          apt-get install -y git ca-certificates findutils
+
       - uses: actions/checkout@v4
 
       - name: Trova la cartella del kit
@@ -23,16 +33,11 @@ jobs:
           echo "Trovato: $F"
           echo "dir=$(dirname "$F")" >> "$GITHUB_OUTPUT"
 
-      - name: Libera spazio sul runner
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
-          df -h /
-
       - name: Build ISO
         working-directory: ${{ steps.kit.outputs.dir }}
         run: |
           chmod +x build-pc.sh overlay/usr/local/bin/celestite-installer
-          sudo ARCH=${{ matrix.arch }} ./build-pc.sh
+          ARCH=${{ matrix.arch }} ./build-pc.sh
 
       - name: Pubblica ISO e IMG
         uses: actions/upload-artifact@v4
